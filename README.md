@@ -4,7 +4,9 @@
 
 Steven Di Jorio, Abiel Berhanu, Sarah Sharif, and Yaser Banad · The University of Oklahoma
 
-**[Read the manuscript (PDF)](paper/Beyond-Energy-per-Spike.pdf)** · [Supplement (PDF)](paper/Supplement.pdf) · [Editable LaTeX source (ZIP)](paper/LaTeX-source.zip)
+**Author preprint · Not yet peer reviewed**
+
+**[Read the preprint (PDF)](paper/Beyond-Energy-per-Spike.pdf)** · [Supplement (PDF)](paper/Supplement.pdf) · [Editable LaTeX source (ZIP)](paper/LaTeX-source.zip)
 
 <a href="paper/Beyond-Energy-per-Spike.pdf"><img src="site/pages/01.png" alt="First page of Beyond Energy per Spike. Read the complete manuscript." width="600"></a>
 
