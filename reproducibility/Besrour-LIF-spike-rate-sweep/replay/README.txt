@@ -25,14 +25,16 @@ Measured result and figure caption
 The fresh 100 nA waveforms match the archived decoded binary64 samples for
 both links. AC used 9.02 fJ/cycle at 0.736 GHz and static used 2.74 fJ/cycle
 at 0.740 GHz. Each 25 ns trace at 5 or 2 nA had one accepted launch.
-The 100 ns observations resolve intervals at these currents. At 2 nA the
-AC link used 298 fJ/cycle at 0.0184 GHz and static used 28.5 fJ/cycle at
-0.0185 GHz. Each estimate spans one complete interval between two accepts.
+At 5 nA the 100 ns traces yielded four complete intervals per link. At
+2 nA each 100 ns trace contained two accepted launches and one complete
+interval. The observed AC interval cost 298 fJ at 18.4 MHz, and the static
+interval cost 28.5 fJ at 18.5 MHz. Estimating cycle-to-cycle variation at
+2 nA would require additional complete intervals.
 The AC receiver rail alone used 269.93 fJ/cycle, compared with 270.17 fJ
 from the measured idle power divided by its accepted rate. Both links
 accepted every observed positive-current launch. At zero input both were
 silent in the scoring window. Their RX rails drew 4.97814 µW (AC) and
-0.00433568 µW (static). The low-rate 2 nA point is about 18 MHz.
+0.00433568 µW (static).
 
 Figure. Energy per accepted spike in the 0.555 fF Besrour LIF with either a
 1 MΩ AC-coupled receiver or a static two-inverter receiver. Each point uses
@@ -41,7 +43,8 @@ energy. Panel (b) gives work over the fixed observation window per accepted
 spike. Both integrate the TX, RX and load rails. The dashed line gives the
 AC receiver's idle power divided by accepted rate. Filled and open symbols
 denote simulations ending at 25 and 100 ns, respectively. Panel (c) shows
-accepted/launch counts at each tested current and duration. A single
+accepted/launch counts at each tested current and duration and identifies
+the single-interval 2 nA estimates from the 100 ns traces. A single
 accepted launch supplies no interval for the horizontal axis.
 
 Working with these files

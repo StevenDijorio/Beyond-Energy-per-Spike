@@ -93,6 +93,12 @@ def draw_qualification(ax, rows, stops):
     for i in range(len(indices) - 1):
         ax.axhline(i + .5, color="#eeeeee" if i % 2 == 0 else "#bbbbbb", lw=.6, zorder=-1)
     ax.set_title("(c) Receiver qualification (accepted / launched)", loc="left", fontsize=9)
+    for stop in reversed(stops):
+        if all(indexed.get((stop, receiver, 2), {}).get("N_cycle_intervals") == "1"
+               for receiver in STYLES):
+            ax.set_title(f"{stop:g} ns at 2 nA: one complete interval per link.",
+                         loc="right", fontsize=8)
+            break
     handles, labels = [], []
     for key, (marker, color, label) in STATES.items():
         if key in states_used:

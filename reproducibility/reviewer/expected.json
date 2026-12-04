@@ -1,11 +1,26 @@
 {
-  "table4": [
-    ["starts", "Detected starts", "61", "spikes"],
-    ["fixed", "Fixed first interval", "8.7299", "aJ/spike"],
-    ["adaptive", "Adaptive trapezoidal weights", "372.522", "aJ/spike"],
-    ["ratio", "Adaptive / fixed", "42.7", "×"],
-    ["archived", "Earlier public Fig. 5f row (lookup)", "8.7791", "aJ/spike"]
-  ],
+  "table4": {
+    "Table 4: three gated estimates on one coarse reconstructed waveform": [
+      ["fixed", "Historical fixed-first-interval sum", "8.729856", "aJ/spike"],
+      ["rectangle", "Same included samples with local intervals (left rectangles)", "763.971768", "aJ/spike"],
+      ["clipped_trapezoid", "Threshold-clipped trapezoidal integration", "372.521693", "aJ/spike"]
+    ],
+    "Comparison on the coarse reconstruction": [
+      ["ratio", "Threshold-clipped trapezoids / historical fixed-first-interval sum", "42.672146", "×"],
+      ["starts", "Detected pulses", "61", "pulses"],
+      ["completed", "Completed gates", "61", "gates"]
+    ],
+    "Additional quadrature control (archive only)": [
+      ["full_cell_trapezoid", "Trapezoids on the identical full sample cells used by the local rectangles", "600.651587", "aJ/spike"]
+    ],
+    "Coarse settled cycles after 5 ns (whole rail work between successive rises)": [
+      ["settled_energy", "Coarse settled-cycle energy", "2.245241", "fJ/cycle"],
+      ["settled_intervals", "Complete settled intervals", "46", "intervals"]
+    ],
+    "Earlier published Fig. 5f row (separate lookup)": [
+      ["archived", "Published energy from the tabulated voltage sweep", "8.7791", "aJ/spike"]
+    ]
+  },
   "table1": [
     ["accepted", "Accepted launches", "14", "launches"],
     ["intervals", "Complete launch intervals", "13", "intervals"],

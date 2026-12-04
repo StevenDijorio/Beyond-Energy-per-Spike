@@ -15,6 +15,12 @@ The tables in this directory retain the precision of the archived simulation sum
 
 The other CSVs cover the low-voltage isolated pair, common calibration grid, independent solver/model and mismatch checks, bias DC gain and transients, device-card parameters, threshold and timing checks, and ring-oscillator cases.
 
+## Historical AH rescore
+
+[The Table 4 replay](../reviewer/README.md) computes 8.73 aJ/spike with the historical fixed-first-interval sum, 764 aJ/spike on the same included samples using local intervals, and 373 aJ/spike with threshold-clipped trapezoidal integration. The 42.7× ratio combines the changes in time weighting, quadrature and endpoints on 61 detected pulses of the **coarse reconstructed** waveform. The earlier public 8.78 aJ/spike value is a tabulated lookup with no available raw target trace.
+
+The original [historical_rescore.csv](tables/historical_rescore.csv) preserves its archived column names. In the `target_legacy` row, `legacy_eps_aJ` is the fixed-first-interval sum. The column `legacy_same_windows_actual_dt_eps_aJ` contains threshold-clipped trapezoidal work (372.521693 aJ/spike), while the same-sample local-interval sum (763.971768 aJ/spike) is calculated directly from the trace by the replay. The two `steady_full_rail_aJ` entries include interspike work and convert to 2.25 and 2.86 fJ per settled cycle on the coarse and fine traces, respectively.
+
 ## Regenerate Figures 3 and 4
 
 From this directory, using Python 3 with NumPy and Matplotlib installed, run

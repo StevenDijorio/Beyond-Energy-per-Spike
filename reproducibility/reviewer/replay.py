@@ -72,24 +72,40 @@ def table4(folder, override):
             start = None
     if not gates:
         raise ValueError("No complete pulse gates")
-    fixed = adaptive = rectangle = 0.0
+    fixed = rectangle = clipped_trapezoid = full_cell_trapezoid = 0.0
+    settled_rises = []
     for first, last in gates:
+        # The historical sum includes both sample indices, even the closing sample.
         indices = slice(first, last + 1)
+        next_indices = slice(first + 1, last + 2)
         fixed += power[indices].sum() * dt[0]
-        adaptive += area(t, power, crossing(t, signal, first, high),
-                         crossing(t, signal, last, low))
         rectangle += np.dot(power[indices], dt[indices])
+        full_cell_trapezoid += np.dot((power[indices] + power[next_indices]) / 2, dt[indices])
+        rise = crossing(t, signal, first, high)
+        end = crossing(t, signal, last, low)
+        clipped_trapezoid += area(t, power, rise, end)
+        if rise >= LEFT:
+            settled_rises.append(rise)
+    settled_intervals = len(settled_rises) - 1
+    settled_energy = None
+    if settled_intervals > 0:
+        settled_energy = area(t, power, settled_rises[0], settled_rises[-1]) * 1e15 / settled_intervals
     scale = 1e18 / starts
     public = np.loadtxt(folder / "archived_sweep.txt", skiprows=1)
     selected = public[(public[:, 0] == .61) & (public[:, 1] == .125e-15)]
     if len(selected) != 1:
         raise ValueError("Expected one matching historical sweep row")
-    print(f"Coarse reconstruction: {len(t)} samples, {starts} starts, {len(gates)} completed gates.")
-    print(f"First / largest interval: {dt[0]*1e12:.4f} / {dt.max()*1e12:.4f} ps.")
-    print(f"Same-sample variable-dt rectangle diagnostic: {rectangle*scale:.6f} aJ/spike.")
-    print(f"Adaptive / fixed: {adaptive/fixed:.6f}× on the reconstruction.")
-    return dict(starts=starts, fixed=fixed*scale, adaptive=adaptive*scale, ratio=adaptive/fixed,
-                archived=selected[0, 4]*1e18)
+    print(f"Coarse reconstructed AH waveform: {len(t)} samples, {starts} detected pulses, "
+          f"{len(gates)} completed gates.")
+    print(f"First and largest sample intervals: {dt[0]*1e12:.4f} and {dt.max()*1e12:.4f} ps.")
+    print(f"All {len(gates)} gates have a sample after their closing index; "
+          f"highest index last+1 = {gates[-1][1]+1} of {len(t)-1} (zero-based).")
+    return dict(
+        starts=starts, completed=len(gates), fixed=fixed*scale, rectangle=rectangle*scale,
+        clipped_trapezoid=clipped_trapezoid*scale, full_cell_trapezoid=full_cell_trapezoid*scale,
+        ratio=clipped_trapezoid/fixed, settled_intervals=max(0, settled_intervals),
+        settled_energy=settled_energy, archived=selected[0, 4]*1e18,
+    )
 
 
 def table1(folder, override):
@@ -126,6 +142,29 @@ def table1(folder, override):
     return result
 
 
+def print_checks(rows, observed, show_three_figures=False):
+    if show_three_figures:
+        print(f"  {'Value':>6}  {'Units':10} {'Recorded value':>20} {'Check reference':>16}  Check  Quantity")
+    else:
+        print(f"\n{'Quantity':37} {'Reference':>11} {'Observed':>16}  {'Unit':18} Match")
+    passed = True
+    for key, label, reference, unit in rows:
+        decimals = len(reference.partition(".")[2])
+        value = observed[key]
+        valid = value is not None and np.isfinite(value)
+        match = valid and f"{value:.{decimals}f}" == reference
+        status = "PASS" if match else "FAIL"
+        if show_three_figures:
+            display = f"{value:.3g}" if valid else "undefined"
+            record = repr(float(value)) if valid and decimals else str(value)
+            print(f"  {display:>6}  {unit:10} {record:>20} {reference:>16}  {status:5}  {label}")
+        else:
+            display = f"{value:.{max(decimals, 7)}f}" if valid and decimals else str(value)
+            print(f"{label:37} {reference:>11} {display:>16}  {unit:18} {status}")
+        passed = passed and match
+    return passed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", choices=("table4", "table1"))
@@ -134,18 +173,18 @@ def main():
     folder = ROOT / "data" / args.case
     compute = table4 if args.case == "table4" else table1
     observed = compute(folder, args.trace)
-    # Reference numbers enter only here, after every observation has been calculated.
+    # Read independent reference numbers only after all observations have been calculated.
     expected = json.loads((ROOT / "expected.json").read_text())[args.case]
-    print(f"\n{'Quantity':37} {'Manuscript':>11} {'Observed':>16}  {'Unit':18} Match")
-    passed = True
-    for key, label, manuscript, unit in expected:
-        decimals = len(manuscript.partition(".")[2])
-        value = observed[key]
-        valid = value is not None and np.isfinite(value)
-        display = f"{value:.{max(decimals, 7)}f}" if valid and decimals else str(value)
-        match = valid and f"{value:.{decimals}f}" == manuscript
-        print(f"{label:37} {manuscript:>11} {display:>16}  {unit:18} {'PASS' if match else 'FAIL'}")
-        passed = passed and match
+    if args.case == "table4":
+        passed = True
+        for group, rows in expected.items():
+            print(f"\n{group}")
+            passed = print_checks(rows, observed, show_three_figures=True) and passed
+        print("\nThe clipped-to-fixed ratio combines changes in interval weighting, quadrature and "
+              "endpoint treatment on this reconstruction.")
+        print("The earlier public row is a lookup. Its original raw waveform was unavailable.")
+    else:
+        passed = print_checks(expected, observed)
     return 0 if passed else 1
 
 

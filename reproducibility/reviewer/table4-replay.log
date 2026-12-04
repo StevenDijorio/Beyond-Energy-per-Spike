@@ -1,0 +1,31 @@
+Coarse reconstructed AH waveform: 545 samples, 61 detected pulses, 61 completed gates.
+First and largest sample intervals: 0.4000 and 40.0000 ps.
+All 61 gates have a sample after their closing index; highest index last+1 = 542 of 544 (zero-based).
+
+Table 4: three gated estimates on one coarse reconstructed waveform
+   Value  Units            Recorded value  Check reference  Check  Quantity
+    8.73  aJ/spike      8.729856107774088         8.729856  PASS   Historical fixed-first-interval sum
+     764  aJ/spike      763.9717675147887       763.971768  PASS   Same included samples with local intervals (left rectangles)
+     373  aJ/spike     372.52169317802856       372.521693  PASS   Threshold-clipped trapezoidal integration
+
+Comparison on the coarse reconstruction
+   Value  Units            Recorded value  Check reference  Check  Quantity
+    42.7  ×            42.672145861177654        42.672146  PASS   Threshold-clipped trapezoids / historical fixed-first-interval sum
+      61  pulses                       61               61  PASS   Detected pulses
+      61  gates                        61               61  PASS   Completed gates
+
+Additional quadrature control (archive only)
+   Value  Units            Recorded value  Check reference  Check  Quantity
+     601  aJ/spike      600.6515874112524       600.651587  PASS   Trapezoids on the identical full sample cells used by the local rectangles
+
+Coarse settled cycles after 5 ns (whole rail work between successive rises)
+   Value  Units            Recorded value  Check reference  Check  Quantity
+    2.25  fJ/cycle      2.245241406131163         2.245241  PASS   Coarse settled-cycle energy
+      46  intervals                    46               46  PASS   Complete settled intervals
+
+Earlier published Fig. 5f row (separate lookup)
+   Value  Units            Recorded value  Check reference  Check  Quantity
+    8.78  aJ/spike                 8.7791           8.7791  PASS   Published energy from the tabulated voltage sweep
+
+The clipped-to-fixed ratio combines changes in interval weighting, quadrature and endpoint treatment on this reconstruction.
+The earlier public row is a lookup. Its original raw waveform was unavailable.
