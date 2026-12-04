@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,booktabs,tabularx,array,graphicx,placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Steven Di Jorio, Abiel Berhanu, Sarah Sharif, Yaser Banad}}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\raggedbottom
+\begin{document}
+\noindent{\Large\bfseries Supplementary material}\par
+{\large Beyond Energy per Spike: Numerical Convergence and Receiver-Aware Benchmarking of 7 nm FinFET Spiking Neurons}\par
+Steven Di Jorio, Abiel Berhanu, Sarah Sharif and Yaser Banad
+
+
+\FloatBarrier
+\section{Low-voltage LIF and deadline sweeps}
+The archived LIF pair changed both the transmitter rail and membrane capacitance. At 0.16~V
+and 0.555~fF, the isolated transmitter ran at 0.665~GHz and used 0.0833~fJ/cycle. At
+0.61~V and 0.69~fF, it ran at 0.649~GHz and used 2.573~fJ/cycle. With the same 0.61~V receiver
+rail, the two \texttt{rxout} pulse rates were 0.489 and 0.646~GHz. At 100~ps they scored 0/10
+and 13/13 on the original window. The latter used 10.185~fJ per accepted cycle. At 200~ps
+the 0.555~fF waveform scored 10/10, with about 159.3~ps latency.
+
+We swept the 0.16~V LIF membrane capacitance from 0.350 to 0.450~fF in 0.010~fF steps
+at a 0.15625~ps maximum timestep. The receiver and load rails stayed at 0.61~V. The receiver,
+wire and 100~nA stimulus also stayed fixed. Before integrating energy we ranked by the
+\texttt{rxout} pulse rate closest to 0.646~GHz. This rate uses intervals between rearmed
+80\% crossings with at least 4~ps high width, independent of the launch deadline. The closest
+point was 0.350~fF at 0.554082~GHz, 14.23\% below the target. The 0.078125~ps run gave
+0.554081~GHz, and the isolated transmitter used 0.074417~fJ/cycle.
+
+For deadline rescoring we used the common launch window $[5,24)$~ns. This left time to
+check width and rearm. The wider original window included a final launch at 24.364~ns whose
+rearm was unobserved. The finer 0.350~fF trace scored 0/10, 0/10 and 10/10 at 100, 150 and
+200~ps, respectively. No accepted-cycle energy is defined at 100 or 150~ps. At 200~ps,
+latency was about 197.163~ps, the accepted rate was 0.554081~GHz and the linked circuit used
+11.571~fJ per accepted cycle. The normal-rail reference accepted 12/12 on the same window
+at each deadline and used 10.185~fJ per accepted cycle. The two linked rates fell outside
+the 5\% matching tolerance.
+
+\FloatBarrier
+\section{Event-rule sensitivity}
+At 60~\(^{\circ}\)C the inverted load output led the 20\% transmitter reference.
+The 0.078125~ps trapezoidal and Gear traces gave signed lags from $-0.7492$ to
+$-0.7468$~ps. At 85~\(^{\circ}\)C the receiver crossed from
+$-2.74315$ to $-2.74249$~ps, so the original rule rejected all 14 launches.
+The crossing brackets for both leads remained below zero under both methods.
+The transmitter never reached 50\% of its rail in these thermal traces.
+Changing the launch reference to 10\% recovered 14/14 at 85~\(^{\circ}\)C on the original window.
+
+
+A factorial rescore combined receiver thresholds of 70, 80 and 90\%, minimum widths of 2, 4
+and 8~ps, launch thresholds of 10, 20 and 30\%, and deadlines from 100 to 300~ps. The full grid contains 108 settings per waveform, flags unresolved outcomes and uses a
+stop-minus-1~ns launch-window endpoint. At 60~\(^{\circ}\)C, lowering only the receiver
+threshold to 70\% moved the crossing ahead of launch and changed receiver acceptance from
+14/14 to 0/14. At the 10\% launch reference, all 14 load crossings also qualified on the shorter scoring window. In the nominal AC run, raising the launch threshold to 30\% changed AH from
+14/14 receiver accepts to 0/14 at the other original settings. Nominal LIF and conventional
+receiver accepts held across the grid. The static AH trace had no accepts in the grid.
+For the selected low-voltage LIF, raising only the receiver threshold from 80 to 90\% at
+the 200~ps deadline changed acceptance from 10/10 to 0/10.
+
+\FloatBarrier
+\section{Secondary tuning and transient convergence}
+The second rate target selected AH, LIF and conventional timing capacitances of 0.16, 0.635 and 0.36~fF. The current ramped from 80 to 120~nA between 12.49 and 12.51~ns. For the step and idle runs, the generated deck overrides the nominal DC stimulus in the metadata.
+
+At the primary tuning, the receiver accepted all launches during the step workload. The 120~nA plateau
+exceeded the 0.85~GHz band for all three transmitters. At the secondary tuning, the receiver accepted
+14/14 for each transmitter at the finest step. Table \ref{tab:step} lists short-window rate
+observations. Each low plateau supplies only three intervals. These rows do not establish
+sustained matching, settling time, or repeatability of the transient response.
+
+\begin{table}[tbp]
+\caption{Accepted rates and receiver-qualified energy for the secondary tuning.}\label{tab:step}
+\small
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Transmitter & \shortstack{DC rate\\(GHz)} & \shortstack{80 nA rate\\(GHz)} & \shortstack{120 nA rate\\(GHz)} & \shortstack{Step energy\\(fJ/accept)} \\
+\midrule
+Axon-Hillock & 0.668 & 0.536 & 0.798 & 9.887 \\
+Besrour LIF & 0.680 & 0.561 & 0.795 & 9.361 \\
+Conventional & 0.677 & 0.545 & 0.807 & 9.697 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize Secondary tuning selected on the study designs. Rates use the reciprocal mean accept-to-accept interval in {[}5, 12.49) ns and {[}13.5, 24.75) ns. The low plateau contains four accepted timestamps (three intervals) per design, and the high plateau contains nine or ten. The low-plateau values describe only the observed intervals. The step run contains one stimulus edge.}
+\end{table}
+
+Figure \ref{fig:convergence} shows the timestep sensitivity of nominal accepted rate and system cycle
+energy. Halving the final maximum timestep changed nominal accepted rate and AC cycle energy by less than
+0.02\% per design. Gear preserved the accepted counts. Extending the transients from 25 to 55~ns yielded
+36/36 nominal accepts per design with essentially unchanged cycle energy. Fixed-window energy per accept
+varied with endpoint phase. Rescoring all 110 final-suite traces preserved all primary acceptance counts and
+classifications and the reported energy and rates. Section~\ref{sec:corner_followup} reports
+separate solver and model checks and matched-rate corner comparisons.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/convergence.pdf}
+\caption{Nominal AC-linked trapezoidal runs at maximum timesteps of 0.625, 0.3125 and 0.15625~ps. Each series is normalized to its own finest run.}\label{fig:convergence}
+\end{figure}
+
+An independent replay of preliminary BSIM-CMG 107.0.0 runs identified seven incomplete transients:
+four of 38 baseline/step runs and three of 48 solver-validation runs aborted early with
+`timestep too small' errors, whereas all 110 final-suite traces reached their target stop times.
+Because ngspice returned exit code zero despite those aborts, both the final simulation timestamp and
+the simulator log were verified to confirm trace completeness.
+
+\FloatBarrier
+\section{Receiver adaptations and held-out currents}
+The 0.16~V LIF used 0.0833~fJ per isolated cycle at 0.555~fF. The 0.61~V reference
+used 2.573~fJ at 0.690~fF. The original interface rejected all ten low-swing launches
+at the 100~ps deadline. Holding the low-swing transmitter fixed, we drove the 1~M\(\Omega\)
+bias resistor from a metered 25~mV source. We selected this bias by accept count and
+latency before energy comparison. The finer run accepted 10/10 with no unmatched receiver
+crossings. The standard 0.61~V reference accepted 12/12 over the same window.
+The isolated energy gap therefore coexisted with full acceptance in both linked cases
+when the low-swing receiver bias was adapted. The slower low-swing case used
+13.281~fJ per accepted cycle at 0.4859~GHz. The reference used 10.185~fJ at
+0.6463~GHz. The bias source absorbed 0.0103~fJ per accepted cycle. With no credit for
+absorbed work, the low-swing total was 13.292~fJ. The ideal source omits bias generation
+and conversion overhead.
+
+The shared static AH receiver had zero accepts. A skewed P1/N48 input inverter
+kept the same restoration stage and wire. In the finer run it accepted 33/33 at
+1.7815~GHz and 3.603~fJ per accepted cycle. The prespecified screen favored complete
+acceptance and more qualifying launches. P1/N12 and P1/N24 also accepted every
+launch in the screen. The linked AH rate changed with receiver sizing, so the
+static and AC energies describe different operating rates.
+
+We froze one 15-point capacitance grid from 0.050 to 1.000~fF and a 0.7375~GHz
+accepted-rate target. At 100~nA we selected the closest clean accepted rate for each
+transmitter. The selected AH, LIF and conventional capacitances were 0.125,
+0.550 and 0.300~fF. We ran those points at 50 and 200~nA without retuning.
+Table \ref{tab:holdout} shows the rates and linked energies. All launches qualified
+at each selected operating point. LIF had the lowest energy at 50 and 100~nA.
+At 200~nA the conventional encoder had the lowest energy and LIF had the highest.
+Both held-out inputs exceeded the 5\% rate-spread limit.
+
+\begin{table}[tbp]
+\caption{Accepted rates and linked cycle energy on the common grid and held-out inputs.}
+\label{tab:holdout}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Input (nA) & AH & LIF & Conventional & Rate spread (\%) \\
+\midrule
+50 & 0.3666 / 19.119 & 0.4057 / 15.482 & 0.3752 / 18.059 & 10.66 \\
+100 & 0.7375 / 9.657 & 0.7404 / 8.979 & 0.7376 / 9.360 & 0.39 \\
+200 & 1.4442 / 5.108 & 1.3332 / 5.411 & 1.4336 / 4.979 & 8.32 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize Each design entry gives GHz / fJ per accepted cycle. The 100~nA results use 0.15625~ps maximum steps. The held-out runs use 0.3125~ps.}
+\end{table}
+
+\FloatBarrier
+\section{Solver, model and matched-rate corner comparisons}
+\label{sec:corner_followup}
+
+At the original AH, LIF and conventional capacitances, replacing ngspice 44.2 with
+47 at fixed BSIM-CMG 111.2.1 changed neither the accept counts nor the displayed
+rates and energy. With ngspice 44.2 fixed, switching to the 107.0.0 implementation
+changed accepted rates from 0.7375, 0.7364 and 0.7376~GHz to 0.7615, 0.8235 and
+0.7572~GHz, respectively. The same pattern held with ngspice 47. The model switch
+used the corresponding OSDI object and renamed the model polarity key. Both
+engines ran both model versions with the original circuit. The 107 object rejected an
+explicit instance \texttt{DELVTRAND} entry. The frozen solver comparison
+used the same binary model object in both engines.
+
+Table \ref{tab:cornermatched} interpolates cycle energy at 0.7375~GHz between
+adjacent clean measured points. The original corner grid left the FF AH target
+unbracketed. An eight-point check between 0.075 and 0.125~fF found a clean
+bracket at 0.110 and 0.115~fF. These estimates use interpolation between runs and
+carry the limitations of the selected compact models.
+
+\begin{table}[tbp]
+\caption{Linked energy interpolated to 0.7375~GHz (fJ per accepted cycle).}
+\label{tab:cornermatched}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Card and simulator & AH & LIF & Conventional \\
+\midrule
+TT, ngspice 44.2 & 9.657 & 9.083 & 9.361 \\
+TT, ngspice 47 & 9.657 & 9.083 & 9.361 \\
+FF, ngspice 44.2 & 13.025 & 11.844 & 12.429 \\
+SS, ngspice 44.2 & 7.082 & 6.807 & 6.991 \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Receiver bias, device parameters and additional topology}
+At zero bias-source voltage, the AH AC receiver's DC gate, sense and output
+voltages were 0.2308, 0.4615 and 0.0039~V. The local open-loop inverter slope
+was -6.3187~V/V at this gate bias. The closed-loop magnitude from the input port
+to \texttt{rxout} was 0.3362~V/V at 0.7375~GHz. We swept the bias terminal from
+0 to 150~mV in 25~mV steps and included its signed rail work. At 25~mV,
+AH accepted 14/14 at 10.248~fJ per cycle, up from 9.656~fJ at 0~mV.
+AH accepted zero at every tested bias from 50 to 150~mV. Each of those waveforms
+had unmatched receiver pulses under the same timing rule.
+
+We found no supported threshold-mismatch standard deviation in the public
+ASAP7 cards used here. We therefore swept \texttt{DELVTRAND} on the first-stage
+PMOS and NMOS independently from $-40$ to $+40$~mV in 10~mV steps.
+This deterministic grid has no statistical yield interpretation. In 61 of 81
+runs the receiver accepted all six launches with zero false triggers.
+The other 20 accepted none and had six unmatched qualifying receiver pulses each.
+Accepted-cycle energy for the clean runs ranged from 6.9263 to 13.3671~fJ.
+Across all 81 runs, net linked work in the common 9~ns window ranged
+from 45.4782 to 88.2485~fJ.
+
+Ngspice 44.2 with the loaded 111.2.1 object warned that \texttt{version},
+\texttt{coremod}, \texttt{capmod}, \texttt{nseg} and \texttt{etaqm} were ignored.
+The other 130 card fields per polarity appeared in its model registry.
+Deleting these five fields or replacing their values left the TT, FF and SS
+AH traces bit-identical within each card. Changing the recognized model
+parameter \texttt{DVTSHIFT} changed the waveform. The \texttt{DELVTRAND}
+instance perturbations also changed the waveform in the sensitivity study.
+These checks do not establish the influence of each recognized field.
+
+A three-stage current-starved ring provided an additional topology check.
+The first sizing failed the 5\% transmitter rearm condition. A high-side-only
+version restored transmitter rearm. The rate-only selection was \(0.400\)~fF.
+It launched at 0.7299~GHz in the finer run but qualified 0 of 21
+launches with the shared receiver. Isolated energy was 0.2922~fJ per cycle.
+Receiver-accepted cycle energy is undefined for this point.
+
+\FloatBarrier
+\end{document}

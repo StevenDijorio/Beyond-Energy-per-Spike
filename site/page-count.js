@@ -1,0 +1,1 @@
+const manuscriptPages = 15;
