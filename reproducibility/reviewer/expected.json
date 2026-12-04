@@ -1,0 +1,16 @@
+{
+  "table4": [
+    ["starts", "Detected starts", "61", "spikes"],
+    ["fixed", "Fixed first interval", "8.7299", "aJ/spike"],
+    ["adaptive", "Adaptive trapezoidal weights", "372.522", "aJ/spike"],
+    ["ratio", "Adaptive / fixed", "42.7", "×"],
+    ["archived", "Earlier public Fig. 5f row (lookup)", "8.7791", "aJ/spike"]
+  ],
+  "table1": [
+    ["accepted", "Accepted launches", "14", "launches"],
+    ["intervals", "Complete launch intervals", "13", "intervals"],
+    ["rate", "Accepted receiver rate", "0.7365", "GHz"],
+    ["cycle", "Total linked cycle energy", "9.022", "fJ/accepted cycle"],
+    ["fixed", "Fixed-window energy", "9.321", "fJ/accept"]
+  ]
+}

@@ -1,0 +1,3 @@
+case,launch_count,cycle_count,launch_rate_GHz,isolated_fJ_cycle
+lif_pair_low_none_0.15625,13,12,0.6647374756967395,0.08333527185242424
+lif_pair_normal_none_0.15625,13,12,0.6493827422831092,2.5728755720442993

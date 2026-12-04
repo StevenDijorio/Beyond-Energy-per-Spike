@@ -1,0 +1,31 @@
+Warning: can't find the initialization file spinit.
+
+Note: No compatibility mode selected!
+
+
+Circuit: * phase 2 case ah_thermal_60
+
+Warning: Model issue on line 2 :
+  .model bsimcmg_osdi_p bsimcmg_va ( type=0 version=107 bulkmod=1 igcmod=1 ...
+unrecognized parameter (version) - ignored
+unrecognized parameter (coremod) - ignored
+unrecognized parameter (capmod) - ignored
+unrecognized parameter (nseg) - ignored
+unrecognized parameter (etaqm) - ignored
+
+Warning: Model issue on line 68 :
+  .model bsimcmg_osdi_n bsimcmg_va ( type=1 version=107 bulkmod=1 igcmod=1 ...
+unrecognized parameter (version) - ignored
+unrecognized parameter (coremod) - ignored
+unrecognized parameter (capmod) - ignored
+unrecognized parameter (nseg) - ignored
+unrecognized parameter (etaqm) - ignored
+
+Doing analysis at TEMP = 60.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  3.75781e-10 Reference value :  8.12969e-10 Reference value :  1.61641e-09 Reference value :  2.12359e-09 Reference value :  3.06922e-09 Reference value :  3.90109e-09 Reference value :  4.75422e-09 Reference value :  5.67984e-09 Reference value :  6.67453e-09 Reference value :  7.56391e-09 Reference value :  8.66734e-09 Reference value :  9.33516e-09 Reference value :  1.02017e-08 Reference value :  1.12505e-08 Reference value :  1.22464e-08 Reference value :  1.29208e-08 Reference value :  1.39939e-08 Reference value :  1.47439e-08 Reference value :  1.58045e-08 Reference value :  1.67577e-08 Reference value :  1.76461e-08 Reference value :  1.86842e-08 Reference value :  1.96470e-08 Reference value :  2.06855e-08 Reference value :  2.17523e-08 Reference value :  2.28045e-08 Reference value :  2.38117e-08 Reference value :  2.48342e-08
+No. of Data Rows : 80009
+ngspice-44.2 done

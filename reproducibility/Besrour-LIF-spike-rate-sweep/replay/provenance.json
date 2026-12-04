@@ -1,0 +1,83 @@
+{
+  "manuscript": {
+    "source": "Beyond Energy per Spike Manuscript (1).pdf",
+    "sha256": "57e070d55e5b07203a7e652d9982332adabb9c8358d3c57814fc2fde161ea6cb"
+  },
+  "supplement": {
+    "source": "FinFET-supplement.pdf",
+    "sha256": "43477b5bf355cb455ea2d3a7c4235976042b36b64f86765a5af79bbcd70fcbf8"
+  },
+  "primary revision context": {
+    "source": "FinFET-Complete-Revision/Original materials/FinFET_Revision_Context.zip",
+    "sha256": "241c9342b278d053c8c5391b1f21b156728ac7471c0f74c2601a98d705cb80ec"
+  },
+  "idle archive": {
+    "source": "7NM_FINFET_PUBLICATION_PACKAGE.zip",
+    "sha256": "f943e406f9c9d10ec40544efd4e4589254d8ae5966883b7c001755635995e68e",
+    "member": "REPRODUCTION_PACKAGE/results/lif_idle/",
+    "actual_stimulus": "Istim net1 0 0n",
+    "rx_window_work_fJ": 98.31827554144664,
+    "archive_window_ns": 19.75,
+    "archive_idle_uW": 4.978140533744134
+  },
+  "scorer": {
+    "source": "FinFET-Complete-Revision/Reviewer examples/scorer.py",
+    "sha256": "478cf47f99714e74f342f0c866413a455af3e055922a7d9513594d40eaa6b30c"
+  },
+  "AC primary": {
+    "source": "FinFET-Complete-Revision/Reviewer examples/data/table1/case.cir",
+    "sha256": "cf129597585ea4c60516f1a2f9cf89a53b568e9951f801b1474188a3f86d1c8e"
+  },
+  "shared inverter definitions": {
+    "source": "FinFET-Complete-Revision/Reviewer examples/data/table1/blocks.inc",
+    "sha256": "d0ffd8719f453c70952ef717da2fbd12fd9d29c8bae7fab80739dc4961739f98"
+  },
+  "model object": {
+    "source": "FINFET_ENGINEERING_FOLLOWUP/models/bsimcmg111_osdi03.osdi",
+    "sha256": "58a7f8b2e8746f26531b23529e60f7a6ed4181dc5a4e3f92f7fd0f0a5a296d35"
+  },
+  "model card": {
+    "source": "FINFET_ENGINEERING_FOLLOWUP/models/card111.sp",
+    "sha256": "b7cabd3ff4d7439bc5716d93a0f5aea8e0a75f3a8430db3ef85c35ca0440625a"
+  },
+  "lif_finest": {
+    "source": "FinFET-Complete-Revision/Original materials/FinFET_Revision_Context.zip",
+    "member": "evidence/phase3/REPRODUCTION_PACKAGE/results/lif_finest/case.cir",
+    "sha256": "cf129597585ea4c60516f1a2f9cf89a53b568e9951f801b1474188a3f86d1c8e",
+    "archive_decoded_binary64_sha256": "085ea48f3ea85baabda4847067cbc2d582d71246031fc2de7307e0d23244296e",
+    "archive_comparison": {
+      "accepted": 14,
+      "accepted_rate_GHz": 0.7364801563459105,
+      "system_full_fJ_accepted_cycle": 9.022318521835992,
+      "system_fJ_per_accepted": 9.321376860550577
+    }
+  },
+  "lif_static": {
+    "source": "FinFET-Complete-Revision/Original materials/FinFET_Revision_Context.zip",
+    "member": "evidence/phase3/REPRODUCTION_PACKAGE/results/lif_static/case.cir",
+    "sha256": "ff892ee9f2d1ecd13e49d1e904376b93de075036c6cc98b9c9eda4eba1c8c2df",
+    "archive_decoded_binary64_sha256": "5c903da740152c84ede3e827fc17d4fceca5f3c83d4cfd436b7aa43be549accd",
+    "archive_comparison": {
+      "accepted": 14,
+      "accepted_rate_GHz": 0.7399980833584966,
+      "system_full_fJ_accepted_cycle": 2.7408191419435006,
+      "system_fJ_per_accepted": 2.806049451655318
+    }
+  },
+  "sweep runtime": {
+    "simulator": "ngspice 44.2+ds-1, Debian 13 amd64",
+    "executable_sha256": "5854f6506e3e54e0553b687401a5d82aec82229c2c28a93b7eb37b6e079dda84",
+    "emulator": "QEMU 10.0.13",
+    "cpu_profile": "Haswell-noTSX",
+    "OMP_THREAD_LIMIT": 1,
+    "LC_ALL": "C",
+    "site_startup_directory": "empty",
+    "ngspice_flags": [
+      "-b",
+      "-n"
+    ],
+    "score_python": "3.12.14",
+    "score_numpy": "2.3.5",
+    "plot_matplotlib": "3.11.2"
+  }
+}

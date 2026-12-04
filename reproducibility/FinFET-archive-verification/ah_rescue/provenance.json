@@ -1,0 +1,93 @@
+[
+  {
+    "case": "ah_static",
+    "case_directory": "evidence/phase3/REPRODUCTION_PACKAGE/results/ah_static",
+    "deck_sha256": "207f6594fae8cbca0c1e08a3ec97479920e00f6a6a7ba9292d384e9c27a02567",
+    "packed_trace_sha256": "02a2c181abc5080508e353ed647518efa1ee883c9dc93d54de9b35696d327433",
+    "decoded_binary64_sha256": "cb8aae1a8b44e2ac7467b39bcdce303255a6b0076c1bc880f17fb551d0179895",
+    "log_sha256": "4f34918c4e1a5d394043de6ee0a372242599ef98619f970191b895159e98e91b",
+    "table_source": "evidence/phase3/REPRODUCTION_PACKAGE/results/ah_static/metrics.json",
+    "table_sha256": "ee581bc727b1490424474bc7e4d86e6fefc91bcc5824d165891ef5789eed44a5",
+    "source_fields_checked": 15,
+    "final_time_s": 2.5000000000000002e-08,
+    "logged_samples": 80009
+  },
+  {
+    "case": "ah_static_direct_3",
+    "case_directory": "evidence/engineering/runs/ah_static_direct_3",
+    "deck_sha256": "b7aa2c36b9cb826193f3cd119b05e7c59d88109cda6f72cd958035870f4373c2",
+    "packed_trace_sha256": "8efce3f664365facd98df5aacb29ea74de6fba8a9c75ab3e57adddefa5cec26b",
+    "decoded_binary64_sha256": "9a76c919d72f212759e394a16f92b65212b873b68bdb81014b37c7cb30984ce3",
+    "log_sha256": "45ed7db3f44bf349842b88af387b1eb7139979951e5792347cc3be216d6dde33",
+    "table_source": "evidence/engineering/tables/receivers_final.csv",
+    "table_sha256": "68e7569cf56f313894b837d97aca7479b44e79204abfd3ad5d66969aed046700",
+    "source_fields_checked": 28,
+    "final_time_s": 2.5000000000000002e-08,
+    "logged_samples": 80009
+  },
+  {
+    "case": "ah_static_direct_12",
+    "case_directory": "evidence/engineering/runs/ah_static_direct_12",
+    "deck_sha256": "6ee83febe607b7790a558520f3303f37432ef1763d3739ea5703b235cc1cd27d",
+    "packed_trace_sha256": "889cc4659a7bf4863edcc05b3ba94131fa783b906327d5e1744b16a0598b4d48",
+    "decoded_binary64_sha256": "f1407e726216a6a17ff15512745771d9cfd356c87cc80d6cbcb71eb64dab7e99",
+    "log_sha256": "bafd148d9b4ddb672998fa7ce2d80cda889e53692cf0948dd1cf05c6a8fd84cd",
+    "table_source": "evidence/engineering/tables/receivers_final.csv",
+    "table_sha256": "68e7569cf56f313894b837d97aca7479b44e79204abfd3ad5d66969aed046700",
+    "source_fields_checked": 28,
+    "final_time_s": 2.5000000000000002e-08,
+    "logged_samples": 80011
+  },
+  {
+    "case": "ah_static_direct_24",
+    "case_directory": "evidence/engineering/runs/ah_static_direct_24",
+    "deck_sha256": "2abb0934296e17552aafbebe8541d188c975306515d86f045780eaff5b0a527e",
+    "packed_trace_sha256": "afe5bf65ea0b804baaebe9676a827d0d75122788ef365ba7db18c0ab573dda0d",
+    "decoded_binary64_sha256": "ac118d4d8b264a07ccf7daf826e025e24cf860e964e5f14f3360ec511b351f11",
+    "log_sha256": "a0ddf049a518a6cfc454c5198c3127cd8a24824610a731d8560cf8a60fb1c624",
+    "table_source": "evidence/engineering/tables/receivers_final.csv",
+    "table_sha256": "68e7569cf56f313894b837d97aca7479b44e79204abfd3ad5d66969aed046700",
+    "source_fields_checked": 28,
+    "final_time_s": 2.5000000000000002e-08,
+    "logged_samples": 80010
+  },
+  {
+    "case": "ah_static_direct_48",
+    "case_directory": "evidence/engineering/runs/ah_static_direct_48",
+    "deck_sha256": "4f367bdf7216cd05383db8ffde81a6a4e2e0879ab8e40fb5b5c7d1b5a2374c76",
+    "packed_trace_sha256": "1eabf3f60faf9264a778002a2d54e8cea779704a5731e93d572f2152a37050ab",
+    "decoded_binary64_sha256": "505005c008120f44780008c7e5244bb6e5b82dd01e722f5eb4b3d3c0234c650f",
+    "log_sha256": "3414721246d8a5080b13a35b0f7d8f8482c65ccdb1243a8aaa215f9457148868",
+    "table_source": "evidence/engineering/tables/receivers_final.csv",
+    "table_sha256": "68e7569cf56f313894b837d97aca7479b44e79204abfd3ad5d66969aed046700",
+    "source_fields_checked": 28,
+    "final_time_s": 2.5000000000000002e-08,
+    "logged_samples": 80011
+  },
+  {
+    "case": "ah_static_selected_fine",
+    "case_directory": "evidence/engineering/runs/ah_static_selected_fine",
+    "deck_sha256": "65d5c940c826e6176a8dda854b8b56db9c58d8d51557eada20b4b05c40ea8072",
+    "packed_trace_sha256": "9c38bef254121868807849bbb51c0a8d696a1c1ae8c5d91a1ecf44c8d6834e42",
+    "decoded_binary64_sha256": "757a4d3afa81f28dfea8e224cfcdefc72beb1e8272b913f8e2e0830daae7f257",
+    "log_sha256": "fe38180cf4d376faec2f9b6c8472a8505b498c0b82d1f1b775ec4d54f3cf03cc",
+    "table_source": "evidence/engineering/tables/receivers_final.csv",
+    "table_sha256": "68e7569cf56f313894b837d97aca7479b44e79204abfd3ad5d66969aed046700",
+    "source_fields_checked": 28,
+    "final_time_s": 2.5000000000000002e-08,
+    "logged_samples": 160011
+  },
+  {
+    "case": "ah_finest",
+    "case_directory": "evidence/phase3/REPRODUCTION_PACKAGE/results/ah_finest",
+    "deck_sha256": "980cc567887c3150087a3dac3e4523a4d4d302dc64ca5fd51ac1dd46558c2bd9",
+    "packed_trace_sha256": "cc0aab100f7c111aa6aad58516c85a19b031a10c9f06756d01122df95d29bcd3",
+    "decoded_binary64_sha256": "b089e2f38ea61f5485b6153371f3b54fdfe39467f501d8efb29e8f03b3bdee28",
+    "log_sha256": "8c9bc95b4f5d5069cad26ca171741e20fb57f76d022ab6816f76bef895499b1a",
+    "table_source": "evidence/phase3/REPRODUCTION_PACKAGE/results/ah_finest/metrics.json",
+    "table_sha256": "927bb532abb3b55fb133430c021cbab311629c6af79310b161f1cd3336390976",
+    "source_fields_checked": 15,
+    "final_time_s": 2.5000000000000002e-08,
+    "logged_samples": 160009
+  }
+]

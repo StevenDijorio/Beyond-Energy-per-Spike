@@ -1,0 +1,41 @@
+* Phase 2 case base_finest
+.include ../../models/card111.sp
+.include ../../netlists/blocks.inc
+.param timing_ff=0.3
+.temp 27
+.options method=trap reltol=1e-5 abstol=1e-14 vntol=1e-8
+Vtx txsup 0 0.61
+Vrx rxsup 0 0.61
+Vsink sinksupply 0 0.61
+Istim txsup mem 100n
+* Conventional current-to-frequency ramp/reset oscillator.
+* Output is positive during the delayed reset pulse.
+Xthreshold mem n1 txsup inv_lo
+Xdelay1 n1 n2 txsup inv_restore
+Xdelay2 n2 n3 txsup inv_restore
+Xdelay3 n3 tx txsup inv_restore
+Nreset mem tx 0 0 BSIMCMG_osdi_N nfin=1
+Ctiming mem 0 {timing_ff*1f}
+
+Vsense disconnected 0 0
+Ccouple tx gate 1f
+Rfb sense gate 1meg
+Rbias gate 0 1.0meg
+Xgain gate sense rxsup inv_lo
+Xrest sense rxout rxsup inv_restore
+Cout rxout 0 0.10f
+Xsink rxout sinkout sinksupply inv_restore
+Cwire tx 0 0.025f
+
+.ic v(mem)=0
+.control
+set osdi_enabled
+pre_osdi ../../models/bsimcmg111_osdi03.osdi
+set wr_vecnames
+set wr_singlescale
+set numdgt=16
+tran 0.04n 25n 0 0.15625p UIC
+wrdata trace.txt v(tx) v(rxout) v(mem) v(sinkout) i(Vtx) i(Vrx) i(Vsink) i(Vsense)
+quit
+.endc
+.end

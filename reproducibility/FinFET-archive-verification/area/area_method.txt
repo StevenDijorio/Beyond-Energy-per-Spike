@@ -1,0 +1,136 @@
+ASAP7 neuron and receiver area estimates
+=======================================
+
+The nominal AH, Besrour LIF and conventional transmitter cores occupy estimated
+active-plus-capacitor areas of 0.178, 0.324 and 0.226 µm² under the modular row
+assumption below. Using the manuscript's routing-metal example, the two 1 MΩ
+resistors would consume about 6,070, 3,340 and 4,790 times these respective
+budgets. The nominal static and AC receivers use the same four transistors.
+
+Assumptions and calibration
+---------------------------
+
+1. Use physical 1× ASAP7 dimensions. The contacted poly pitch (CPP) is 0.054 µm,
+   the fin pitch is 0.027 µm and the 7.5-track row height is 7.5 × 0.036 = 0.270
+   µm. One column of row area is 0.054 × 0.270 = 0.01458 µm². The row spans
+   ten fin pitches including space for power, contacts and separation. Clark
+   et al. allow up to three device fins in each of the P and N regions. [1]
+
+2. Group each functional inverter into one block with a shared gate and output.
+   Treat each remaining isolated transistor as its own block. For a block with
+   fP and fN fins, use K = max(ceil(fP/3), ceil(fN/3)) gate columns and a width
+   of (K + 2) × CPP. The two additional pitches model edge/contact space per
+   block. The P and N rows can share a column. A lone transistor is charged a
+   full row height. A five-fin device uses two parallel fingers (e.g. 3 + 2).
+   The explicit split and block partition are estimates for these custom circuits.
+
+3. The released SLVT 1× LEF and LVS CDL anchor the width allowance. INVx1
+   (P3/N3) is 0.162 × 0.270 µm², or three CPP wide. INVx2 (P6/N6) is
+   0.216 × 0.270 µm², or four CPP wide. The custom asymmetrically sized
+   inverters and solitary devices use these as width analogues. [2,3]
+
+4. Use A_plate = C/(43 fF/µm²) from Ando et al.'s two-plate 7 nm-node MIM
+   decoupling test structure. This is a cross-process density assumption.
+   A manufacturable ASAP7 MIM option and its minimum plate/enclosure sizes
+   have not been established for these capacitors. [4]
+
+5. Sum the device-row area and plate overlap to budget separate area for each.
+   A BEOL capacitor or resistor can overlap active circuitry in plan view.
+   Custom routing, diffusion breaks, taps, capacitive matching, contacts and
+   keep-outs can increase occupied area. These estimates do not establish a
+   DRC-clean cell size, a realizable parasitic capacitance or retained timing.
+   Ideal injected-current sources and external bias-generation circuitry have
+   no layout associated with them in the supplied decks.
+
+Transmitter extraction and arithmetic
+-------------------------------------
+
+Nominal AH (5 devices, 2 P and 3 N). Npmos1/Nnmos4 and Npmos2/Nnmos1
+are two P1/N5 inverters. Nnmos2 is the five-fin reset/feedback transistor.
+Columns = 2 × (2 + 2) + (2 + 2) = 12. Active area = 12 × 0.01458 =
+0.174960 µm². The 0.125 fF feedback capacitor adds 0.125/43 = 0.002907
+µm² of plate. Sum = 0.177867 µm².
+
+Besrour LIF (8 devices, 5 P and 3 N). Npmos5/Nnmos6 and Npmos7/Nnmos8
+are two P1/N5 inverters. The other three P1 devices (Npmos1, Npmos2 and
+Npmos3) implement mirror/feedback branches. Nnmos4 is a five-fin reset
+device. Columns = 2 × (2 + 2) + 3 × (1 + 2) + (2 + 2) = 21. Active
+area = 0.306180 µm². C1 (0.555 fF) requires 0.012907 µm² and C2 (0.20
+fF) 0.004651 µm² of plate. Sum = 0.306180 + 0.755/43 = 0.323738 µm².
+
+Conventional encoder (9 devices, 4 P and 5 N). The P1/N3 threshold
+inverter, three P2/N1 delay inverters and one N1 reset fit one gate
+column per block. Columns = 5 × (1 + 2) = 15. Active area = 0.218700 µm².
+The 0.300 fF timing capacitor adds 0.300/43 = 0.006977 µm². Sum =
+0.225677 µm².
+
+Receiver and common load
+------------------------
+
+Both nominal receivers use P1/N3 followed by P2/N1. Columns = 2 × (1 + 2)
+= 6. Active area = 0.087480 µm², with 0.043740 µm² per stage. The static
+receiver adds no intrinsic passives. The AC receiver adds a 1 fF coupling
+plate (0.023256 µm²) and the two 1 MΩ resistors. Its active-plus-coupling
+budget is 0.110736 µm² before resistor area. For the optional skewed static
+cases, N12, N24 and N48 take 4, 8 and 16 gate columns in the first stage
+before edge allowance. Including the same restoration stage yields 9, 13
+and 21 CPP, or 0.131220, 0.189540 and 0.306180 µm², respectively.
+
+To include the common downstream load, add one P2/N1 inverter (0.043740
+µm²). If the lumped 0.10 fF at rxout is an intentional MIM capacitor, add
+0.10/43 = 0.002326 µm² of plate. Charge these once per link. The 0.025 fF
+TX wire load represents interconnect. Its physical routing area requires
+wire geometry and extraction. The TX cells and both RX core totals above
+exclude these common loads.
+
+Resistor arithmetic and interpretation
+--------------------------------------
+
+Use a minimum-pitch, single-layer track allocation with R_sheet = 1.2 Ω/□,
+width w = 0.018 µm and pitch p = 0.036 µm, as in Section 5. [1,5]
+
+    Squares per resistor      1,000,000 Ω / (1.2 Ω/□) = 833,333.3
+    Line length per resistor  833,333.3 × 0.018 µm = 15,000 µm = 15.0 mm
+    Track area per resistor   15,000 × 0.036 = 540 µm²
+    Track area for the pair   2 × 540 = 1,080 µm²
+    AC RX additive budget     1,080 + 0.087480 + 1/43 = 1,080.110736 µm²
+
+The pitch-based area includes spacing to the next parallel segment. A
+serpentine needs additional end turns, contacts and possibly vias. Layers
+can overlap, so the additive number measures resource use under the stated
+allocation. A dedicated higher-sheet-resistance layer would change the
+comparison. The numerical decimals serve to reproduce the estimate.
+
+As a packing sensitivity, keep the same functional groups and gate columns,
+then charge one two-pitch perimeter to the whole core. AH, LIF and conventional
+use 6 + 2, 9 + 2 and 5 + 2 pitches. Their active-plus-plate estimates become
+0.119547, 0.177938 and 0.109037 µm². Both nominal RX stages together become
+(2 + 2) × 0.01458 = 0.058320 µm² of active area. This optimistic scenario
+omits possible internal breaks and access space. The two scenarios illustrate
+how the chosen grouping changes the estimate. The CSV records both.
+
+Sources
+-------
+
+Nominal netlists. Files included beneath inputs/evidence/phase3/REPRODUCTION_PACKAGE/:
+results/ah_finest/case.cir, results/lif_finest/case.cir, results/base_finest/case.cir,
+results/ah_static/case.cir and netlists/blocks.inc. Skewed receiver sizing comes
+from inputs/evidence/engineering/runs/{ah_static_direct_12,ah_static_direct_24,
+ah_static_selected_fine}/case.cir. The supplied manuscript, Section 5, provides
+the routing-metal example and Ando reference.
+
+[1] L. T. Clark et al., Microelectronics Journal 53 (2016), Table 1 and §5.1.
+https://doi.org/10.1016/j.mejo.2016.04.006
+
+[2] ASAP7 standard-cell release, SLVT 1× LEF, INVx1 and INVx2 dimensions.
+https://github.com/The-OpenROAD-Project/asap7sc7p5t_28/blob/97f13d43256d3c43e76688d90e6d4f708669351c/LEF/asap7sc7p5t_28_SL_1x_220121a.lef#L11295-L11347
+
+[3] Same release, LVS CDL, INVx1 and INVx2 device fin counts.
+https://github.com/The-OpenROAD-Project/asap7sc7p5t_28/blob/97f13d43256d3c43e76688d90e6d4f708669351c/CDL/LVS/asap7sc7p5t_28_SL.cdl#L2274-L2283
+
+[4] T. Ando et al., IEDM 2016, DOI 10.1109/IEDM.2016.7838382.
+https://research.ibm.com/publications/cmos-compatible-mim-decoupling-capacitor-with-reliable-sub-nm-eot-high-k-stacks-for-the-7-nm-node-and-beyond
+
+[5] L. T. Clark et al., Design Flows and Collateral for the ASAP7 7nm FinFET
+Predictive Process Design Kit, MSE 2017, Table II (M1–M3 sheet resistance).
+https://pages.hmc.edu/harris/research/asap7.pdf

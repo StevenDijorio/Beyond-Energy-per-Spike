@@ -1,0 +1,31 @@
+Warning: can't find the initialization file spinit.
+
+Note: No compatibility mode selected!
+
+
+Circuit: * phase 2 case ah_finest
+
+Warning: Model issue on line 2 :
+  .model bsimcmg_osdi_p bsimcmg_va ( type=0 version=107 bulkmod=1 igcmod=1 ...
+unrecognized parameter (version) - ignored
+unrecognized parameter (coremod) - ignored
+unrecognized parameter (capmod) - ignored
+unrecognized parameter (nseg) - ignored
+unrecognized parameter (etaqm) - ignored
+
+Warning: Model issue on line 68 :
+  .model bsimcmg_osdi_n bsimcmg_va ( type=1 version=107 bulkmod=1 igcmod=1 ...
+unrecognized parameter (version) - ignored
+unrecognized parameter (coremod) - ignored
+unrecognized parameter (capmod) - ignored
+unrecognized parameter (nseg) - ignored
+unrecognized parameter (etaqm) - ignored
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  3.10234e-10 Reference value :  6.61172e-10 Reference value :  1.08711e-09 Reference value :  1.59164e-09 Reference value :  1.94977e-09 Reference value :  2.39477e-09 Reference value :  2.91398e-09 Reference value :  3.37164e-09 Reference value :  3.89711e-09 Reference value :  4.41836e-09 Reference value :  4.86523e-09 Reference value :  5.33727e-09 Reference value :  5.89633e-09 Reference value :  6.38492e-09 Reference value :  6.96023e-09 Reference value :  7.43508e-09 Reference value :  7.96930e-09 Reference value :  8.49086e-09 Reference value :  8.94836e-09 Reference value :  9.42742e-09 Reference value :  9.98398e-09 Reference value :  1.03774e-08 Reference value :  1.07360e-08 Reference value :  1.09870e-08 Reference value :  1.13877e-08 Reference value :  1.16610e-08 Reference value :  1.20474e-08 Reference value :  1.24877e-08 Reference value :  1.28234e-08 Reference value :  1.33716e-08 Reference value :  1.39118e-08 Reference value :  1.42046e-08 Reference value :  1.45202e-08 Reference value :  1.49057e-08 Reference value :  1.52515e-08 Reference value :  1.57338e-08 Reference value :  1.62841e-08 Reference value :  1.68026e-08 Reference value :  1.72690e-08 Reference value :  1.76493e-08 Reference value :  1.81409e-08 Reference value :  1.84846e-08 Reference value :  1.89916e-08 Reference value :  1.95179e-08 Reference value :  1.99877e-08 Reference value :  2.04765e-08 Reference value :  2.09065e-08 Reference value :  2.14048e-08 Reference value :  2.18530e-08 Reference value :  2.23246e-08 Reference value :  2.28005e-08 Reference value :  2.33738e-08 Reference value :  2.38395e-08 Reference value :  2.44129e-08 Reference value :  2.49523e-08
+No. of Data Rows : 160009
+ngspice-44.2 done

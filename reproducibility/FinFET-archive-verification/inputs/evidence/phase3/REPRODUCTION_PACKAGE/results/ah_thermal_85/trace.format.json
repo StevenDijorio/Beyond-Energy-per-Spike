@@ -1,0 +1,1 @@
+{"shape": [80009, 9], "columns": ["time", "v(tx)", "v(rxout)", "v(mem)", "v(sinkout)", "i(Vtx)", "i(Vrx)", "i(Vsink)", "i(Vsense)"], "sha256_raw_f64le": "9a7ef15a7cfccbea8bccbb586e78636ab5eb17df666b752ebb92c7cb0a92b35e"}

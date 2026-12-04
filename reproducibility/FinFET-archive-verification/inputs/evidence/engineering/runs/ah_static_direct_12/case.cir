@@ -1,0 +1,41 @@
+* Phase 2 case ah_static
+.include ../../models/card111.sp
+.include ../../netlists/blocks.inc
+.param timing_ff=0.125
+.temp 27
+.options method=trap reltol=1e-5 abstol=1e-14 vntol=1e-8
+Vtx txsup 0 0.61
+Vrx rxsup 0 0.61
+Vsink sinksupply 0 0.61
+Istim txsup mem 100n
+* Reconstructed INQUIRELAB AH. Preserve original pin orientation.
+Vgnd gnd! 0 0
+Npmos1 txsup mem inv txsup BSIMCMG_osdi_P nfin=1
+Nnmos4 gnd! mem inv gnd! BSIMCMG_osdi_N nfin=5
+Npmos2 txsup inv tx txsup BSIMCMG_osdi_P nfin=1
+Nnmos1 gnd! inv tx gnd! BSIMCMG_osdi_N nfin=5
+Nnmos2 gnd! tx mem gnd! BSIMCMG_osdi_N nfin=5
+Cfeedback mem tx 0.125f
+
+Vsense disconnected 0 0
+Vgate gate 0 0
+NstaticP sense tx rxsup rxsup BSIMCMG_osdi_P nfin=1
+NstaticN sense tx 0 0 BSIMCMG_osdi_N nfin=12
+Xrestore sense rxout rxsup inv_restore
+Cout rxout 0 0.10f
+Xsink rxout sinkout sinksupply inv_restore
+Cwire tx 0 0.025f
+
+.ic v(mem)=0
+Vbias vbias 0 0.0
+.control
+set osdi_enabled
+pre_osdi ../../models/bsimcmg111_osdi03.osdi
+set wr_vecnames
+set wr_singlescale
+set numdgt=16
+tran 0.04n 25n 0 0.3125p UIC
+wrdata trace.txt v(tx) v(rxout) v(mem) v(sinkout) i(Vtx) i(Vrx) i(Vsink) i(Vsense) i(Vbias) v(gate) v(sense)
+quit
+.endc
+.end

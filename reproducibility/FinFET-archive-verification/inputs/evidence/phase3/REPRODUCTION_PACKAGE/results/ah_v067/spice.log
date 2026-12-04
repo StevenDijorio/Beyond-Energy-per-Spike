@@ -1,0 +1,31 @@
+Warning: can't find the initialization file spinit.
+
+Note: No compatibility mode selected!
+
+
+Circuit: * phase 2 case ah_v067
+
+Warning: Model issue on line 2 :
+  .model bsimcmg_osdi_p bsimcmg_va ( type=0 version=107 bulkmod=1 igcmod=1 ...
+unrecognized parameter (version) - ignored
+unrecognized parameter (coremod) - ignored
+unrecognized parameter (capmod) - ignored
+unrecognized parameter (nseg) - ignored
+unrecognized parameter (etaqm) - ignored
+
+Warning: Model issue on line 68 :
+  .model bsimcmg_osdi_n bsimcmg_va ( type=1 version=107 bulkmod=1 igcmod=1 ...
+unrecognized parameter (version) - ignored
+unrecognized parameter (coremod) - ignored
+unrecognized parameter (capmod) - ignored
+unrecognized parameter (nseg) - ignored
+unrecognized parameter (etaqm) - ignored
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  1.53906e-09 Reference value :  2.92469e-09 Reference value :  4.82656e-09 Reference value :  6.71906e-09 Reference value :  8.67719e-09 Reference value :  1.05028e-08 Reference value :  1.22328e-08 Reference value :  1.35234e-08 Reference value :  1.47184e-08 Reference value :  1.57766e-08 Reference value :  1.74191e-08 Reference value :  1.87166e-08 Reference value :  2.01291e-08 Reference value :  2.17634e-08 Reference value :  2.35178e-08
+No. of Data Rows : 40010
+ngspice-44.2 done

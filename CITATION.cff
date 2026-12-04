@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these data or replay tools."
+title: "Beyond Energy per Spike: Numerical Convergence and Receiver-Aware Benchmarking of 7 nm FinFET Spiking Neurons"
+type: dataset
+authors:
+  - given-names: Steven
+    family-names: Di Jorio
+  - given-names: Abiel
+    family-names: Berhanu
+  - given-names: Sarah
+    family-names: Sharif
+  - given-names: Yaser
+    family-names: Banad
+preferred-citation:
+  type: unpublished
+  title: "Beyond Energy per Spike: Numerical Convergence and Receiver-Aware Benchmarking of 7 nm FinFET Spiking Neurons"
+  authors:
+    - given-names: Steven
+      family-names: Di Jorio
+    - given-names: Abiel
+      family-names: Berhanu
+    - given-names: Sarah
+      family-names: Sharif
+    - given-names: Yaser
+      family-names: Banad

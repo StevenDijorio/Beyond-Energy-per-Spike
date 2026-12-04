@@ -1,0 +1,40 @@
+* Phase 2 case lif_static
+.include ../../models/card111.sp
+.include ../../netlists/blocks.inc
+.param timing_ff=0.555
+.temp 27
+.options method=trap reltol=1e-5 abstol=1e-14 vntol=1e-8
+Vtx txsup 0 0.61
+Vrx rxsup 0 0.61
+Vsink sinksupply 0 0.61
+Npmos2 txsup net1 mem txsup BSIMCMG_osdi_P nfin=1
+Npmos5 txsup mem net3 txsup BSIMCMG_osdi_P nfin=1
+Npmos7 txsup net3 tx txsup BSIMCMG_osdi_P nfin=1
+Nnmos6 gnd! mem net3 gnd! BSIMCMG_osdi_N nfin=5
+Nnmos8 gnd! net3 tx gnd! BSIMCMG_osdi_N nfin=5
+Npmos1 txsup net1 net1 txsup BSIMCMG_osdi_P nfin=1
+Npmos3 txsup net3 mem txsup BSIMCMG_osdi_P nfin=1
+Nnmos4 gnd! tx mem gnd! BSIMCMG_osdi_N nfin=5
+Vgnd gnd! 0 0
+C1 mem 0 0.555f
+C2 tx 0 .2f
+Istim net1 0 100n
+
+Vsense disconnected 0 0
+Xrx tx rxout rxsup receiver
+Cout rxout 0 0.10f
+Xsink rxout sinkout sinksupply inv_restore
+Cwire tx 0 0.025f
+
+.ic v(mem)=0
+.control
+set osdi_enabled
+pre_osdi ../../models/bsimcmg111_osdi03.osdi
+set wr_vecnames
+set wr_singlescale
+set numdgt=16
+tran 0.04n 25n 0 0.3125p UIC
+wrdata trace.txt v(tx) v(rxout) v(mem) v(sinkout) i(Vtx) i(Vrx) i(Vsink) i(Vsense)
+quit
+.endc
+.end

@@ -1,0 +1,27 @@
+{
+  "receiver": "static",
+  "input_nA": 100.0,
+  "t_stop_ns": 25,
+  "last_sample_s": 2.5000000000000002e-08,
+  "rows": 80010,
+  "columns": [
+    "time",
+    "v(tx)",
+    "v(rxout)",
+    "v(mem)",
+    "v(sinkout)",
+    "i(Vtx)",
+    "i(Vrx)",
+    "i(Vsink)",
+    "i(Vsense)"
+  ],
+  "max_step_ps": 0.3125000000003543,
+  "sha256_raw_f64le": "5c903da740152c84ede3e827fc17d4fceca5f3c83d4cfd436b7aa43be549accd",
+  "trace_txt_sha256": "d5cb082e916c4413248df403be80a469f776618d5d64fb7feba2021e9c565ba1",
+  "deck_sha256": "ff892ee9f2d1ecd13e49d1e904376b93de075036c6cc98b9c9eda4eba1c8c2df",
+  "log_sha256": "5cde9ee4b5eb4171a609c4783ce3900d3a04aa1cbb3a7b51bc4dbd90bd066b7e",
+  "simulator_sha256": "5854f6506e3e54e0553b687401a5d82aec82229c2c28a93b7eb37b6e079dda84",
+  "returncode": 0,
+  "normal_completion": true,
+  "timestep_too_small": false
+}

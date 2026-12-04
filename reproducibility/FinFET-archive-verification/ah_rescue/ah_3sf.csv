@@ -1,0 +1,8 @@
+case,role,receiver,max_step_ps,guard_ps,window_start_ns,window_end_ns,samples,launches,accepted,missed,ambiguous,unresolved_launch,unresolved_output,unmatched_qualified,unmatched_unqualified,inverter_transitions_given_rx_accept,rxout_pulses,rxout_pulse_rate_GHz,launch_rate_GHz,accepted_rate_GHz,min_latency_ps,max_latency_ps,all_launches_accepted,passes_link,clean,accepted_cycle_intervals,rx_peak_V,cycle_system_fJ,cycle_tx_fJ,cycle_rx_fJ,cycle_sink_fJ,window_fJ_per_accept,window_total_fJ,window_tx_fJ,window_rx_fJ,window_sink_fJ
+ah_static,primary default,P1/N3,0.312,250,5,24.8,80009,15,0,15,0,0,0,0,0,0,0,,0.750,,,,False,False,False,0,0.219,,,,,,45.6,43.6,1.97,0.0573
+ah_static_direct_3,screen control,P1/N3,0.312,1000,5,24.0,80009,14,0,14,0,0,0,0,0,0,0,,0.750,,,,False,False,False,0,0.219,,,,,,42.7,40.8,1.84,0.0539
+ah_static_direct_12,screen,P1/N12,0.312,1000,5,24.0,80011,17,17,0,0,0,0,0,0,17,17,0.917,0.917,0.917,12.8,12.8,True,False,True,16,0.604,3.30,2.96,0.307,0.0270,3.30,56.2,50.5,5.22,0.460
+ah_static_direct_24,screen,P1/N24,0.312,1000,5,24.0,80010,24,24,0,0,0,0,0,0,24,24,1.27,1.27,1.27,15.0,15.0,True,False,True,23,0.611,3.43,3.02,0.386,0.0284,3.47,83.2,73.3,9.27,0.682
+ah_static_direct_48,screen,P1/N48,0.312,1000,5,24.0,80011,33,33,0,0,0,0,0,0,33,34,1.78,1.78,1.78,20.4,20.4,True,False,True,32,0.597,3.60,3.06,0.513,0.0325,3.68,122.,103.,17.4,1.10
+ah_static_selected_fine,fine confirmation,P1/N48,0.156,1000,5,24.0,160011,33,33,0,0,0,0,0,0,33,34,1.78,1.78,1.78,20.4,20.4,True,False,True,32,0.597,3.60,3.06,0.513,0.0325,3.68,122.,103.,17.4,1.10
+ah_finest,primary AC reference,AC 1 MΩ,0.156,250,5,24.8,160009,14,14,0,0,0,0,0,0,14,14,0.737,0.737,0.737,1.44,1.44,True,True,True,13,0.624,9.66,2.94,6.68,0.0355,9.99,140.,42.1,97.2,0.498

@@ -1,0 +1,70 @@
+* Axon-Hillock reconstructed from DannevilleOptimal.sch at 66ecfa3
+* Device terminals listed in Xschem symbol pin order D G S B.
+.include card.sp
+.param NFFins=1
+.param NFNFins=5
+Vvdd vdd! 0 dc 0.7
+Vgnd gnd! 0 dc 0
+Isyn vdd! net1 101n
+Npmos1 vdd! net1 net2 vdd! BSIMCMG_osdi_P nfin={NFFins}
+Nnmos4 gnd! net1 net2 gnd! BSIMCMG_osdi_N nfin={NFNFins}
+Npmos2 vdd! net2 net3 vdd! BSIMCMG_osdi_P nfin={NFFins}
+Nnmos1 gnd! net2 net3 gnd! BSIMCMG_osdi_N nfin={NFNFins}
+Nnmos2 gnd! net3 net1 gnd! BSIMCMG_osdi_N nfin={NFNFins}
+C1 net1 net3 50f m=1
+.ic v(net1)=0
+
+.control
+set osdi_enabled
+pre_osdi device.osdi
+set wr_vecnames
+set wr_singlescale
+set numdgt=17
+set maxstep = 0.01n
+set method = gear
+set gmin = 1e-15
+set itl1 = 1000
+set itl4 = 1000
+set num_threads = 24
+set parallel = 1
+alter Isyn = 100n
+alter Vvdd dc=0.61
+alter C1 = 0.125f
+tran 0.04n 20n UIC
+let power_vdd = -v(vdd!)*i(Vvdd)
+let dt = time[1] - time[0]
+let idx = 0
+let count = 0
+let complete = 0
+let last_state = 0
+let spike_energy = 0
+let current_spike_energy = 0
+dowhile idx < length(v(net3))-1
+    if (v(net3)[idx] gt 0.122 and last_state eq 0)
+        let count = count + 1
+        let last_state = 1
+        let current_spike_energy = 0
+    end
+    if (last_state eq 1)
+        let current_spike_energy = current_spike_energy + power_vdd[idx] * $&dt
+    end
+    if (v(net3)[idx] lt 0.0305)
+        if (last_state eq 1)
+            let spike_energy = spike_energy + current_spike_energy
+            let complete = complete + 1
+        end
+        let last_state = 0
+    end
+    let idx = idx + 1
+end
+let energy_per_spike = 0
+if count gt 0
+    let energy_per_spike = spike_energy / count
+end
+print count complete dt energy_per_spike
+wrdata trace.txt v(net1) v(net2) v(net3) v(vdd!) i(vvdd)
+quit
+.endc
+.GLOBAL gnd!
+.GLOBAL vdd!
+.end

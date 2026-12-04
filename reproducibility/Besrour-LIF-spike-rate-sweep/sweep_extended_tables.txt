@@ -1,0 +1,125 @@
+Besrour LIF current sweep
+
+The event contract uses the original 0–100 ps, 80%, 4 ps and 20% RX rules. Nominal pass also requires ≥8 accepted launches and 0.45–0.85 GHz.
+
+Interval rates need ≥2 crossings. Raw RX pulses meet width and rearm independently of launch pairing. A dash denotes an undefined metric. Zero counts are shown explicitly.
+
+The analytical reference uses the AC zero-stimulus RX-rail power at each row's own accepted rate.
+
+
+Full precision (round-trip binary64)
+
+Receiver events and rates (GHz)
+
+  Link  I (nA)  Launch  Accept  Raw            f_accepted                 f_raw              f_launch  Event contract  Nominal pass
+    AC       5       5       5    5   0.04853161019256556   0.04853161019256556  0.048531610704007716            pass             0
+static       5       5       5    5    0.0487272061393997    0.0487272061393997    0.0487272060869145            pass             0
+    AC       2       2       2    2   0.01842574076189509   0.01842574076189509  0.018425740909049533            pass             0
+static       2       2       2    2  0.018477732214914645  0.018477732214914645  0.018477732870347773            pass             0
+
+Fixed-window counts divided by observation time (GHz)
+
+  Link  I (nA)         Launch/window         Accept/window            Raw/window
+    AC       5  0.052770448548812667  0.052770448548812667  0.052770448548812667
+static       5  0.052770448548812667  0.052770448548812667  0.052770448548812667
+    AC       2  0.021108179419525065  0.021108179419525065  0.021108179419525065
+static       2  0.021108179419525065  0.021108179419525065  0.021108179419525065
+
+Accepted-cycle signed rail energy (fJ/cycle)
+
+  Link  I (nA)  Intervals                  TX                   RX                  Load               Total
+    AC       5          4   13.95210644632341    102.3355387260813  0.048298611505327105  116.33594378391004
+static       5          4  13.943582097009882  0.33402679899649734   0.04068857545536879  14.318297471461747
+    AC       2          1   27.98780917014996   269.93351733509235   0.07789815403236995  297.99922465927466
+static       2          1  27.978919122265157   0.4797003780006992       0.0662431075482  28.524862607814057
+
+Fixed-window signed rail energy (fJ/accept)
+
+  Link  I (nA)  Accepts                  TX                   RX                  Load               Total
+    AC       5        5   12.24334846466304    94.09606399778404    0.0468431376763256   106.3862556001234
+static       5        5  12.278540658453974  0.32720805422177457   0.03951315460803388  12.645261867283782
+    AC       2        2  23.579361769473582   235.59975796685137   0.07183373461189724  259.25095347093685
+static       2        2   23.67000433959775   0.4504550039804291  0.061128587923572876  24.181587931501753
+
+Average RX power and analytical AC idle-bias reference
+
+  Link  I (nA)             P_RX (uW)     AC P_bias (uW)  P_bias/f_accepted (fJ)
+    AC       5    4.9654915038408465  4.978140537654244      102.57521887078936
+static       5   0.01726691579006726  4.978140537654244      102.16347154016354
+    AC       2     4.973081962360979  4.978140537654244      270.17315623745054
+static       2  0.009508285044441775  4.978140537654244       269.4129604084231
+
+Scorer exceptions (counts)
+
+  Link  I (nA)  Missed  Ambiguous  Unresolved TX  Unresolved RX  Unmatched RX  Excursions
+    AC       5       0          0              0              0             0           0
+static       5       0          0              0              0             0           0
+    AC       2       0          0              0              0             0           0
+static       2       0          0              0              0             0           0
+
+Trace completion and actual windows (ns)
+
+  Link  I (nA)           Requested        Final sample    Rows  Log complete  Step abort  Window start  Window end        First launch        Last launch
+    AC       5  100.00000000000001  100.00000000000001  640010             1           0           5.0       99.75   6.052452994977317  88.47296082431427
+static       5  100.00000000000001  100.00000000000001  320010             1           0           5.0       99.75   6.093837146937707  88.18350165315253
+    AC       2  100.00000000000001  100.00000000000001  640010             1           0           5.0       99.75  12.611196621268846  66.88309835569868
+static       2  100.00000000000001  100.00000000000001  320010             1           0           5.0       99.75  12.735124373813484  66.85431783854608
+
+
+Manuscript precision (three significant figures)
+
+Receiver events and rates (GHz)
+
+  Link  I (nA)  Launch  Accept  Raw  f_accepted   f_raw  f_launch  Event contract  Nominal pass
+    AC       5       5       5    5      0.0485  0.0485    0.0485            pass             0
+static       5       5       5    5      0.0487  0.0487    0.0487            pass             0
+    AC       2       2       2    2      0.0184  0.0184    0.0184            pass             0
+static       2       2       2    2      0.0185  0.0185    0.0185            pass             0
+
+Fixed-window counts divided by observation time (GHz)
+
+  Link  I (nA)  Launch/window  Accept/window  Raw/window
+    AC       5         0.0528         0.0528      0.0528
+static       5         0.0528         0.0528      0.0528
+    AC       2         0.0211         0.0211      0.0211
+static       2         0.0211         0.0211      0.0211
+
+Accepted-cycle signed rail energy (fJ/cycle)
+
+  Link  I (nA)  Intervals    TX     RX    Load  Total
+    AC       5          4  14.0   102.  0.0483   116.
+static       5          4  13.9  0.334  0.0407   14.3
+    AC       2          1  28.0   270.  0.0779   298.
+static       2          1  28.0  0.480  0.0662   28.5
+
+Fixed-window signed rail energy (fJ/accept)
+
+  Link  I (nA)  Accepts    TX     RX    Load  Total
+    AC       5        5  12.2   94.1  0.0468   106.
+static       5        5  12.3  0.327  0.0395   12.6
+    AC       2        2  23.6   236.  0.0718   259.
+static       2        2  23.7  0.450  0.0611   24.2
+
+Average RX power and analytical AC idle-bias reference
+
+  Link  I (nA)  P_RX (uW)  AC P_bias (uW)  P_bias/f_accepted (fJ)
+    AC       5       4.97            4.98                    103.
+static       5     0.0173            4.98                    102.
+    AC       2       4.97            4.98                    270.
+static       2    0.00951            4.98                    269.
+
+Scorer exceptions (counts)
+
+  Link  I (nA)  Missed  Ambiguous  Unresolved TX  Unresolved RX  Unmatched RX  Excursions
+    AC       5       0          0              0              0             0           0
+static       5       0          0              0              0             0           0
+    AC       2       0          0              0              0             0           0
+static       2       0          0              0              0             0           0
+
+Trace completion and actual windows (ns)
+
+  Link  I (nA)  Requested  Final sample    Rows  Log complete  Step abort  Window start  Window end  First launch  Last launch
+    AC       5       100.          100.  640010             1           0          5.00        99.8          6.05         88.5
+static       5       100.          100.  320010             1           0          5.00        99.8          6.09         88.2
+    AC       2       100.          100.  640010             1           0          5.00        99.8          12.6         66.9
+static       2       100.          100.  320010             1           0          5.00        99.8          12.7         66.9
