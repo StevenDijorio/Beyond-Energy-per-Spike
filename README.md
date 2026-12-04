@@ -10,7 +10,7 @@ Steven Di Jorio, Abiel Berhanu, Sarah Sharif, and Yaser Banad · The University 
 
 ## Reproduce the results
 
-At 100 nA, the AC-coupled Besrour LIF link used 9.02 fJ per accepted cycle at 0.736 GHz. The static link used 2.74 fJ at 0.740 GHz. At 2 nA each link accepted two launches. The one complete interval cost 298 fJ for AC at 18.4 MHz and 28.5 fJ for static at 18.5 MHz.
+At 100 nA, the AC-coupled Besrour LIF link used 9.02 fJ per accepted cycle at 0.736 GHz. The static link used 2.74 fJ at 0.740 GHz. At 2 nA, each 100 ns trace contains two accepted launches. The single complete interval used 298 fJ for AC at 18.4 MHz and 28.5 fJ for static at 18.5 MHz. The multi-cycle sweep points show how per-cycle cost changes with firing rate.
 
 | Material | Contents |
 | --- | --- |

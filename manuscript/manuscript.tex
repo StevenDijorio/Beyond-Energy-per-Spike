@@ -30,24 +30,24 @@
 \affiliation[aff2]{organization={School of Electrical and Computer Engineering, The University of Oklahoma},
                    addressline={110 West Boyd Street},city={Norman},state={OK},postcode={73019-1102},country={USA}}
 \begin{abstract}
-At matched accepted spike rates, how much does receiver selection change the energy of a
-neuron--receiver pair? We simulated three 7~nm FinFET transmitters and integrated work
-across the transmitter, receiver and load supplies. At 100~nA the Besrour leaky
+We compared three 7~nm FinFET transmitters at matched nominal accepted rates, integrating
+work across transmitter, receiver and load supplies. At 100~nA the Besrour leaky
 integrate-and-fire (LIF) link used 9.02~fJ per accepted cycle with an AC-coupled receiver
 at 0.736~GHz and 2.74~fJ with a static receiver at 0.740~GHz. The 6.28~fJ saving
-exceeded the 0.635~fJ spread among transmitters on the common AC receiver.
-The receiver rail accounted for 6.27~fJ, likely driven by continuous first-stage inverter bias. The nominal AC receiver
-drew 4.80--4.92~\(\mu\mathrm{W}\) across transmitters and used 6.52~fJ/cycle with LIF.
-The two 1~M\(\Omega\) resistors together dissipated only 0.106~\(\mu\mathrm{W}\) at the
-Axon-Hillock (AH) DC operating point. Both LIF links qualified down to 2~nA, where one complete cycle gave 298~fJ for AC at
-18.4~MHz and 28.5~fJ for static at 18.5~MHz. For AH, the default static
-receiver accepted 0/15 launches. A larger P1/N48 input stage restored 33/33 at
-3.60~fJ/cycle, but its 1.78~GHz rate precludes a matched comparison with the nominal
-0.737~GHz AC link. At 60~\(^{\circ}\)C all 14 AH receiver pulses and load transitions
-survived. The load crossings preceded the 20\% launch reference and fell inside the
-window at a 10\% reference. On a coarse AH
-reconstruction, weighting the same 61 pulse gates by their actual sample intervals
-increased the energy estimate by a factor of 42.7.
+exceeded the 0.635~fJ spread among transmitters sharing the AC receiver. The receiver
+rail accounted for 6.27~fJ, likely due to continuous first-stage inverter bias.
+The AC receiver drew 4.80--4.92~\(\mu\mathrm{W}\) across transmitters and used
+6.52~fJ/cycle with LIF. Its two 1~M\(\Omega\) resistors together dissipated
+0.106~\(\mu\mathrm{W}\) at the Axon--Hillock (AH) DC operating point.
+At the lowest tested input current of 2~nA, each 100~ns simulation produced two launches, both accepted.
+The single complete launch-to-launch interval used 298~fJ with the AC-coupled receiver and 28.5~fJ with the static receiver.
+The default static AH receiver accepted 0/15 launches. A larger P1/N48 input stage
+restored 33/33 at 3.60~fJ/cycle, but its 1.78~GHz rate precludes a matched comparison
+with the nominal 0.737~GHz AC link. At 60~\(^{\circ}\)C all 14 AH receiver pulses
+and load transitions survived. Load crossings preceded the 20\% launch reference
+and qualified at a 10\% reference. On a coarse Axon--Hillock reconstruction,
+applying threshold-clipped trapezoidal integration on the adaptive time grid
+produced an energy estimate 42.7 times the historical fixed-first-interval sum over the same 61 detected pulses.
 
 \end{abstract}
 \begin{keyword}
@@ -105,8 +105,8 @@ measurements to identify the energy saved by changing the LIF receiver.
 accepted spike changes as the LIF firing rate falls.
 \item For AH, we measure how static receiver sizing changes acceptance and firing rate,
 estimate its area cost, and distinguish physical pulses from those that meet the timing contract.
-\item We replay a coarse AH waveform on the same pulse gates to isolate the effect
-of time weighting, then measure whole-cycle energy on a fine-step reconstruction.
+\item We separate time weighting, quadrature and endpoint clipping on 61 reconstructed
+AH pulses, then measure whole-cycle energy on a fine-step reconstruction.
 \end{itemize}
 \endgroup
 
@@ -340,21 +340,18 @@ give the deadline and threshold sweeps.
 \subsection{Besrour LIF energy versus accepted spike rate}
 \label{sec:rate-sweep}
 
-With the 0.555~fF transmitter and both receiver designs held fixed, we varied
-only the DC input current. Both links accepted every observed launch at every
-tested positive current down to 2~nA (Fig.~\ref{fig:rate-sweep}).
-Acceptance here refers to the pulse-by-pulse timing rule. The nominal calibration
-also imposed a firing-rate band and a minimum launch count. At zero input
-neither link launched a spike, and the AC receiver still drew
-4.98~\(\mu\mathrm{W}\).
+We varied only the DC input current of the 0.555~fF LIF transmitter.
+Figure~\ref{fig:rate-sweep}(c) reports pulse-by-pulse acceptance. Nominal
+calibration also required a firing-rate band and minimum launch count.
+At zero input, both links were silent and the AC receiver drew 4.98~\(\mu\mathrm{W}\).
 
-A nearly constant receiver draw contributes approximately
-\(P_{\mathrm{bias}}/f_{\mathrm{accepted}}\) per cycle. At 2~nA, the measured
-zero-input power predicts 270~fJ of AC receiver work per cycle, and the
-integrated receiver rail also gave 270~fJ. Including transmitter and load work,
-the AC link used 298~fJ/cycle at 18.4~MHz and the static link used
-28.5~fJ/cycle at 18.5~MHz. Each 100~ns trace at this current contained
-two accepted spikes, so each estimate spans one complete interval.
+The multi-cycle points show that, as firing slowed, the AC bias energy per cycle rose approximately as
+\(P_{\mathrm{bias}}/f_{\mathrm{accepted}}\). At 2~nA, each 100~ns trace produced
+two launches, both accepted. The interval between accepted receiver crossings
+gave 18.4~MHz for AC and 18.5~MHz for static. Over the single complete
+launch-to-launch interval, the three rails supplied 298~fJ for AC and 28.5~fJ
+for static. The AC receiver alone used 270~fJ, also the value predicted from its
+zero-input power. This endpoint describes one observed interval per link.
 
 \begin{figure}[tbp]
 \centering
@@ -364,7 +361,7 @@ AC receiver (two 1~M\(\Omega\) resistors) or the static receiver. Panels (a) and
 and load rails over complete cycles and the fixed observation window, respectively.
 The dashed line uses the AC receiver's zero-input power. Panel (c) lists
 accepts/launches for 25 and 100~ns traces. A single accept yields no interval
-rate for the horizontal axis.}\label{fig:rate-sweep}
+rate for the horizontal axis. 2~nA: one complete interval per link.}\label{fig:rate-sweep}
 \end{figure}
 
 \subsection{Higher-resistance AC receiver}
@@ -399,14 +396,17 @@ Conventional & 14/14 & 0.737 & 4.76 & 9.30 \\
 
 \label{sec:historical}
 
-Table~\ref{tab:hist} isolates two numerical choices. On the saved coarse AH
-reconstruction, the historical expression weights each sample through gate closure
-by the first interval (0.4~ps), even when later steps reach 40~ps. Trapezoidal
-weights on the same 61 gates, clipped at the interpolated threshold crossings,
-give 373 instead of 8.73~aJ/spike (42.7-fold). Fresh default emulation
-gave 60 gates and a 41.4-fold ratio. Thus the magnitude depends on the adaptive
-trajectory. The unavailable raw waveform prevents applying either ratio to the earlier study's
-8.78~aJ/spike row.
+Table~\ref{tab:hist} compares three estimates on the same 61 detected pulses of the
+coarse AH reconstruction. The historical sum multiplies every sampled power
+through gate closure by the first interval (0.4~ps), giving 8.73~aJ/spike.
+Weighting the same samples by their local intervals, which reach 40~ps, gives
+764~aJ/spike. Trapezoidal integration clipped at the interpolated threshold
+crossings gives 373~aJ/spike. Its 42.7-fold ratio to the historical sum includes
+changes in time weighting, quadrature and endpoints. The replay also evaluates
+trapezoids on the rectangular sum's sample intervals to separate quadrature
+from clipping. Fresh default emulation gave
+60 gates and a 41.4-fold ratio. The earlier study's 8.78~aJ/spike is a separate
+archived value. Its original waveform is unavailable for rescoring.
 
 Whole-cycle work answers a different engineering question because it includes the
 interspike interval. At a 0.15625~ps maximum step the isolated reconstruction used
@@ -424,14 +424,15 @@ changes both the waveform and the integration boundary.
 Result & Rate (GHz) & Spikes & Energy & Integration rule \\
 \midrule
 Public Fig.~5f row~\citep{larsh} & 3.05 & 61 & 8.78~aJ/spike & Public sweep energy \\
-Coarse run & 3.05 & 61 & 8.73~aJ/spike & Gated pulse windows, fixed first step \\
-Same coarse run & 3.05 & 61 & 373~aJ/spike & Same gates, adaptive trapezoidal weights \\
+Coarse run & 3.05 & 61 & 8.73~aJ/spike & Sample sum, fixed first interval \\
+Same coarse run & 3.05 & 61 & 764~aJ/spike & Same samples, local-interval rectangular sum \\
+Same coarse run & 3.05 & 61 & 373~aJ/spike & Threshold-clipped trapezoids on adaptive grid \\
 Same coarse run, settled & 3.20 & 47 & 2.25~fJ/cycle & Actual sample intervals, 46 settled cycles \\
 Fine run, settled & 0.730 & 11 & 2.86~fJ/cycle & Actual sample intervals, 10 settled cycles \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-\parbox{\linewidth}{\footnotesize The first three rates are counts over 20~ns. The coarse count includes an initial above-threshold sample. Settled rates use the reciprocal mean interval between completed spikes after 5~ns. The fine waveform gave 16 counts over the full 20~ns (0.800~GHz by count). Reconstructions use ngspice 44.2 and BSIM-CMG 111.2.1. The coarse waveform started at a 0.4~ps interval and reached 40~ps. Whole-cycle energy includes interspike rail work.}
+\parbox{\linewidth}{\footnotesize The first four rates are counts over 20~ns. The coarse count includes an initial above-threshold sample. Settled rates use the reciprocal mean interval between completed spikes after 5~ns. The fine waveform gave 16 counts over the full 20~ns (0.800~GHz by count). Reconstructions use ngspice 44.2 and BSIM-CMG 111.2.1. Whole-cycle energy includes interspike rail work.}
 \end{table}
 
 \FloatBarrier
@@ -540,9 +541,10 @@ inverter. The rail measurement includes both receiver stages. At the AH DC opera
 dissipated only 0.106~\(\mu\mathrm{W}\). Doubling both resistances saved just
 0.0495~fJ per LIF cycle. The AC receiver still drew 4.98~\(\mu\mathrm{W}\) at zero
 LIF input. As the rate fell, its bias cost per accepted cycle rose approximately as
-\(P_{\mathrm{bias}}/f_{\mathrm{accepted}}\). At the lowest tested positive current
-(2~nA), both links accepted two launches. The single complete interval cost 298~fJ
-for AC at 18.4~MHz and 28.5~fJ for static at 18.5~MHz.
+\(P_{\mathrm{bias}}/f_{\mathrm{accepted}}\) across the multi-cycle observations.
+At the lowest stimulated point (2~nA), each 100~ns trace yielded two launches,
+both accepted. The single complete launch-to-launch interval used 298~fJ for AC
+and 28.5~fJ for static.
 
 The default static receiver also accepted the conventional encoder but missed all 15
 AH launches. Increasing the static input NMOS to 48 fins restored 33/33 AH launches at
@@ -551,12 +553,15 @@ AH launches. Increasing the static input NMOS to 48 fins restored 33/33 AH launc
 the nominal 0.737~GHz AC link. A static AH energy comparison at the nominal rate
 requires a separate operating point. Timing qualification also matters. At
 60~\(^{\circ}\)C all 14 pulses reached the load, while their early crossing times
-excluded them from the specified launch window.
+excluded them from the specified launch window. On the coarse AH reconstruction,
+threshold-clipped trapezoidal integration gave 42.7 times the historical sum
+over the same 61 pulses. This comparison combines the choice of time weights,
+quadrature and integration endpoints.
 
 \section{Data and code availability}
 
 The numerical results, simulation decks, saved waveforms, simulator logs and
-analysis code are available in the \href{https://github.com/StevenDijorio/Beyond-Energy-per-Spike/tree/1ac979daeb4ccc19c4086ae2b2b9c8188e6d1e6d/reproducibility}{public GitHub research-data archive}. Under
+analysis code are available in the \href{https://github.com/StevenDijorio/Beyond-Energy-per-Spike/tree/c1ba42375a42f6e0516f256d72b48cfec117c0e7/reproducibility}{public GitHub research-data archive}. Under
 \nolinkurl{reproducibility/}, the \nolinkurl{paper-data/README.md} maps every
 main and supplementary figure and table to its source. The commands below
 run from the \nolinkurl{reviewer/} subdirectory. Replay of the saved waveforms

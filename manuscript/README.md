@@ -15,7 +15,7 @@ The class is elsarticle 3.4c (11 January 2025) and the bibliography style is
 elsarticle-num 2.1 (revision 272). The exact class and style can also be
 retrieved by filename from [maintainer commit 04aee43](https://github.com/STM-Document-Engineering/elsarticle/tree/04aee43a9049051128c5d58b617dcd05e34df8b4).
 
-The source includes six vector figure PDFs. Figure 5 in the main article uses the original Besrour LIF spike-rate sweep PDF. Build the supplement in the same directory with `tectonic supplement.tex` or `latexmk -pdf supplement.tex`. The energy and convergence figures use the archived rail data. The waveforms use the saved node traces and launch timestamps.
+The source includes six vector figure PDFs. Figure 5 in the main article uses the Besrour LIF spike-rate sweep PDF regenerated from the archived measurements. Build the supplement in the same directory with `tectonic supplement.tex` or `latexmk -pdf supplement.tex`. The energy and convergence figures use the archived rail data. The waveforms use the saved node traces and launch timestamps.
 
 The article retains the nominal comparison in Table 1, the physical and timed event counts in Table 2 and the estimator comparison in Table 4. Table 3 reports three new transients with a 2 MΩ bias resistor and a 2 MΩ feedback resistor. Supplementary Tables S1, S2 and S3 carry the previous manuscript’s Tables 3, 5 and 6. Supplementary Figure S1 carries its convergence figure. Sections S1–S6 cover the deadline, threshold, convergence, variability, corner and ring-oscillator checks.
 
